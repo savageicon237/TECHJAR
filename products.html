@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Products - TECHJAR COMPUTERS</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo h2 {
+            color: #6366f1;
+            font-size: 1.5rem;
+        }
+        .logo span {
+            color: #333;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            margin-left: 20px;
+            font-weight: 500;
+        }
+        .nav-links a.active {
+            color: #6366f1;
+        }
+        .mobile-menu {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        .mobile-nav-links {
+            display: none;
+            flex-direction: column;
+            background: white;
+            padding: 15px;
+            gap: 10px;
+        }
+        .mobile-nav-links.show {
+            display: flex;
+        }
+        .mobile-nav-links a {
+            text-decoration: none;
+            color: #333;
+            padding: 8px 0;
+        }
+
+        /* Hero Section - FIXED: No margin issues */
+        .hero-section {
+            background: linear-gradient(135deg, #6366f1, #4f46e5);
+            padding: 100px 20px 50px;
+            text-align: center;
+            color: white;
+        }
+        .hero-section h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        /* Filter Bar - FIXED: Sticky but not blocking */
+        .filter-bar {
+            background: white;
+            padding: 20px;
+            border-bottom: 1px solid #ddd;
+        }
+        .filter-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .filter-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .filter-group {
+            flex: 1;
+            min-width: 150px;
+        }
+        .filter-group label {
+            display: block;
+            font-size: 12px;
+            margin-bottom: 5px;
+            color: #666;
+        }
+        .filter-group input, .filter-group select {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        .brand-chips, .storage-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 5px;
+        }
+        .chip {
+            padding: 5px 12px;
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        .chip.active {
+            background: #6366f1;
+            color: white;
+            border-color: #6366f1;
+        }
+        .price-range {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .price-range input {
+            flex: 1;
+        }
+        .filter-stats {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+            font-size: 14px;
+            color: #666;
+        }
+        .clear-btn {
+            background: #fee2e2;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            color: #ef4444;
+            cursor: pointer;
+        }
+
+        /* Products Grid - FIXED: This is where products display */
+        .products-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px;
+            min-height: 500px;
+        }
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        /* Product Card */
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+        .product-image {
+            width: 100%;
+            height: 220px;
+            background: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .product-info {
+            padding: 15px;
+        }
+        .product-brand {
+            display: inline-block;
+            font-size: 11px;
+            background: #e0e7ff;
+            color: #6366f1;
+            padding: 2px 8px;
+            border-radius: 12px;
+            margin-bottom: 8px;
+        }
+        .product-name {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        .product-specs {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 8px;
+        }
+        .product-price {
+            font-size: 20px;
+            font-weight: 700;
+            color: #6366f1;
+            margin: 10px 0;
+        }
+        .stock-badge {
+            display: inline-block;
+            font-size: 11px;
+            padding: 3px 10px;
+            border-radius: 15px;
+            margin-bottom: 10px;
+        }
+        .stock-badge.in-stock {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        .stock-badge.out-stock {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        .add-btn {
+            width: 100%;
+            padding: 10px;
+            background: #6366f1;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+        .add-btn:hover {
+            background: #4f46e5;
+        }
+        .add-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 50px;
+            background: white;
+            border-radius: 12px;
+        }
+        .no-results i {
+            font-size: 48px;
+            color: #ccc;
+            margin-bottom: 15px;
+        }
+
+        /* Footer */
+        footer {
+            background: #1f2937;
+            color: white;
+            padding: 40px 20px 20px;
+            margin-top: 50px;
+        }
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+        }
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            margin-top: 30px;
+            border-top: 1px solid #374151;
+        }
+
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #25D366;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            z-index: 999;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .mobile-menu {
+                display: block;
+            }
+            .filter-row {
+                flex-direction: column;
+            }
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 15px;
+            }
+            .hero-section {
+                padding: 80px 15px 40px;
+            }
+            .products-section {
+                padding: 20px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">
+            <h2>TECHJAR <span>COMPUTERS</span></h2>
+            <p style="font-size: 10px; color: #f59e0b;">of Akure</p>
+        </div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="products.html" class="active">Products</a>
+            <a href="cart.html">Cart (<span id="cart-count">0</span>)</a>
+            <a href="track-order.html">Track Order</a>
+            <a href="contact.html">Contact</a>
+            <a href="feedback.html">Feedback</a>
+        </div>
+        <div class="mobile-menu" onclick="toggleMobileMenu()">
+            <i class="fas fa-bars"></i>
+        </div>
+    </div>
+    <div class="mobile-nav-links" id="mobileNavLinks">
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="cart.html">Cart</a>
+        <a href="track-order.html">Track Order</a>
+        <a href="contact.html">Contact</a>
+        <a href="feedback.html">Feedback</a>
+    </div>
+</nav>
+
+<div class="hero-section">
+    <h1>Our Premium Phone Collection</h1>
+    <p>Authentic smartphones with worldwide delivery</p>
+</div>
+
+<div class="filter-bar">
+    <div class="filter-container">
+        <div class="filter-row">
+            <div class="filter-group">
+                <label>🔍 Search</label>
+                <input type="text" id="searchInput" placeholder="Search phones...">
+            </div>
+            <div class="filter-group">
+                <label>🏷️ Brand</label>
+                <div class="brand-chips" id="brandChips">
+                    <button class="chip active" data-brand="all">All</button>
+                    <button class="chip" data-brand="Apple">Apple</button>
+                    <button class="chip" data-brand="Samsung">Samsung</button>
+                    <button class="chip" data-brand="Xiaomi">Xiaomi</button>
+                    <button class="chip" data-brand="Tecno">Tecno</button>
+                    <button class="chip" data-brand="Infinix">Infinix</button>
+                </div>
+            </div>
+            <div class="filter-group">
+                <label>💰 Max Price</label>
+                <div class="price-range">
+                    <span>$0</span>
+                    <input type="range" id="priceRange" min="0" max="1500" value="1500">
+                    <span>$<span id="priceValue">1500</span></span>
+                </div>
+            </div>
+            <div class="filter-group">
+                <label>💾 Storage</label>
+                <div class="storage-chips" id="storageChips">
+                    <button class="chip active" data-storage="all">All</button>
+                    <button class="chip" data-storage="64GB">64GB</button>
+                    <button class="chip" data-storage="128GB">128GB</button>
+                    <button class="chip" data-storage="256GB">256GB</button>
+                    <button class="chip" data-storage="512GB">512GB</button>
+                </div>
+            </div>
+            <div class="filter-group">
+                <label>📊 Sort By</label>
+                <select id="sortSelect">
+                    <option value="default">Featured</option>
+                    <option value="priceLow">Price: Low to High</option>
+                    <option value="priceHigh">Price: High to Low</option>
+                    <option value="name">Name: A-Z</option>
+                </select>
+            </div>
+        </div>
+        <div class="filter-stats">
+            <span id="productCount">0</span> products found
+            <button class="clear-btn" onclick="resetFilters()" style="float: right;">Clear All Filters</button>
+        </div>
+    </div>
+</div>
+
+<section class="products-section">
+    <div class="products-grid" id="productsGrid">
+        <!-- Products will load here -->
+    </div>
+    <div id="noResults" class="no-results" style="display: none;">
+        <i class="fas fa-search"></i>
+        <h3>No phones found</h3>
+        <p>Try adjusting your filters</p>
+        <button onclick="resetFilters()" style="background: #6366f1; color: white; border: none; padding: 10px 20px; border-radius: 25px; margin-top: 15px; cursor: pointer;">View All Products</button>
+    </div>
+</section>
+
+<a href="https://wa.me/23765379929" class="whatsapp-btn" target="_blank">
+    <i class="fab fa-whatsapp"></i> Chat with us
+</a>
+
+<footer>
+    <div class="footer-content">
+        <div>
+            <h3>TECHJAR COMPUTERS</h3>
+            <p>of Akure</p>
+            <p>Premium phones delivered worldwide.</p>
+        </div>
+        <div>
+            <h4>Payment Methods</h4>
+            <p><i class="fas fa-mobile-alt"></i> MTN Mobile Money</p>
+            <p><i class="fas fa-mobile-alt"></i> Orange Money</p>
+            <p><i class="fab fa-paypal"></i> PayPal / Stripe</p>
+        </div>
+        <div>
+            <h4>Contact</h4>
+            <p><i class="fab fa-whatsapp"></i> +237 600 000 000</p>
+            <p><i class="fas fa-envelope"></i> techjarcomputers@gmail.com</p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2025 TECHJAR COMPUTERS of Akure. All rights reserved.</p>
+    </div>
+</footer>
+
+<script>
+    // ============ PRODUCT DATABASE ============
+    const products = [
+        { id: 1, name: "iPhone 15 Pro Max", brand: "Apple", price: 1299, storage: "256GB", specs: "A17 Pro, 48MP Camera", stock: true, featured: true, image: "https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=300" },
+        { id: 2, name: "iPhone 15 Pro", brand: "Apple", price: 1099, storage: "128GB", specs: "A17 Pro, 48MP Camera", stock: true, featured: true, image: "https://images.unsplash.com/photo-1695048132943-9d7b4b2b7c1a?w=300" },
+        { id: 3, name: "iPhone 14", brand: "Apple", price: 699, storage: "128GB", specs: "A15 Bionic", stock: true, featured: false, image: "https://images.unsplash.com/photo-1678652197831-2d180705cd2c?w=300" },
+        { id: 4, name: "Samsung S24 Ultra", brand: "Samsung", price: 1199, storage: "256GB", specs: "200MP Camera", stock: true, featured: true, image: "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=300" },
+        { id: 5, name: "Samsung S23", brand: "Samsung", price: 799, storage: "128GB", specs: "50MP Camera", stock: true, featured: false, image: "https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?w=300" },
+        { id: 6, name: "Samsung A54", brand: "Samsung", price: 449, storage: "128GB", specs: "50MP Camera", stock: true, featured: false, image: "https://images.unsplash.com/photo-1675506514256-7b9b9db4b7f2?w=300" },
+        { id: 7, name: "Xiaomi 13 Pro", brand: "Xiaomi", price: 999, storage: "256GB", specs: "Leica Camera", stock: true, featured: false, image: "https://images.unsplash.com/photo-1678911820864-e2c567c655d6?w=300" },
+        { id: 8, name: "Redmi Note 13", brand: "Xiaomi", price: 299, storage: "128GB", specs: "108MP Camera", stock: true, featured: false, image: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=300" },
+        { id: 9, name: "Tecno Camon 20", brand: "Tecno", price: 399, storage: "256GB", specs: "50MP Camera", stock: true, featured: true, image: "https://images.unsplash.com/photo-1616348436168-de43ad0db179?w=300" },
+        { id: 10, name: "Tecno Spark 10", brand: "Tecno", price: 199, storage: "128GB", specs: "50MP Camera", stock: true, featured: false, image: "https://images.unsplash.com/photo-1616348436132-7c1f6f8b2b8e?w=300" },
+        { id: 11, name: "Infinix Note 30", brand: "Infinix", price: 329, storage: "256GB", specs: "108MP Camera", stock: true, featured: false, image: "https://images.unsplash.com/photo-1616348436168-de43ad0db179?w=300" }
+    ];
+
+    // ============ CART FUNCTIONS (SAME ACROSS ALL PAGES) ============
+    
+    function getCart() {
+        const cart = localStorage.getItem('techjar_cart');
+        return cart ? JSON.parse(cart) : [];
+    }
+
+    function saveCart(cart) {
+        localStorage.setItem('techjar_cart', JSON.stringify(cart));
+        updateCartCount();
+        // Also dispatch event so other pages can listen
+        window.dispatchEvent(new Event('cartUpdated'));
+    }
+
+    function updateCartCount() {
+        const cart = getCart();
+        const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+        const countElements = document.querySelectorAll('#cart-count');
+        countElements.forEach(el => {
+            if (el) el.innerText = count;
+        });
+        console.log("Cart count updated:", count); // Debug log
+    }
+
+    function addToCart(productId) {
+        const product = products.find(p => p.id === productId);
+        if (!product || !product.stock) {
+            alert('Sorry, out of stock!');
+            return;
+        }
+        
+        let cart = getCart();
+        const existing = cart.find(item => item.id === productId);
+        
+        if (existing) {
+            existing.quantity++;
+            console.log("Increased quantity for:", product.name, "New quantity:", existing.quantity);
+        } else {
+            cart.push({
+                id: product.id,
+                name: product.name,
+                price: product.price,
+                image: product.image,
+                quantity: 1
+            });
+            console.log("Added new item:", product.name);
+        }
+        
+        saveCart(cart);
+        alert(`${product.name} added to cart!`);
+        
+        // Debug: Show current cart
+        console.log("Current cart:", getCart());
+    }
+
+    // Make addToCart available globally
+    window.addToCart = addToCart;
+
+    // ============ FILTER VARIABLES ============
+    let currentBrand = 'all';
+    let currentStorage = 'all';
+    let currentMaxPrice = 1500;
+    let currentSearch = '';
+    let currentSort = 'default';
+
+    // ============ DISPLAY PRODUCTS ============
+    function displayProducts() {
+        let filtered = products.filter(p => {
+            const matchSearch = p.name.toLowerCase().includes(currentSearch) || p.brand.toLowerCase().includes(currentSearch);
+            const matchBrand = currentBrand === 'all' || p.brand === currentBrand;
+            const matchPrice = p.price <= currentMaxPrice;
+            const matchStorage = currentStorage === 'all' || p.storage === currentStorage;
+            return matchSearch && matchBrand && matchPrice && matchStorage;
+        });
+
+        if (currentSort === 'priceLow') filtered.sort((a, b) => a.price - b.price);
+        else if (currentSort === 'priceHigh') filtered.sort((a, b) => b.price - a.price);
+        else if (currentSort === 'name') filtered.sort((a, b) => a.name.localeCompare(b.name));
+
+        const container = document.getElementById('productsGrid');
+        const noResults = document.getElementById('noResults');
+        const countSpan = document.getElementById('productCount');
+
+        if (countSpan) countSpan.innerText = filtered.length;
+
+        if (filtered.length === 0) {
+            if (container) container.innerHTML = '';
+            if (noResults) noResults.style.display = 'block';
+            return;
+        }
+
+        if (noResults) noResults.style.display = 'none';
+        if (container) {
+            container.innerHTML = filtered.map(p => `
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="${p.image}" alt="${p.name}" onerror="this.src='https://placehold.co/300x220/6366f1/white?text=${p.name}'">
+                    </div>
+                    <div class="product-info">
+                        <span class="product-brand">${p.brand}</span>
+                        <div class="product-name">${p.name}</div>
+                        <div class="product-specs">${p.specs} • ${p.storage}</div>
+                        <div class="product-price">$${p.price}</div>
+                        <span class="stock-badge ${p.stock ? 'in-stock' : 'out-stock'}">
+                            ${p.stock ? '✓ In Stock' : '✗ Out of Stock'}
+                        </span>
+                        <button class="add-btn" onclick="addToCart(${p.id})" ${!p.stock ? 'disabled' : ''}>
+                            <i class="fas fa-cart-plus"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+    }
+
+    // ============ FILTER EVENT HANDLERS ============
+    function setupEventListeners() {
+        const searchInput = document.getElementById('searchInput');
+        if (searchInput) {
+            searchInput.addEventListener('input', (e) => {
+                currentSearch = e.target.value.toLowerCase();
+                displayProducts();
+            });
+        }
+
+        const priceRange = document.getElementById('priceRange');
+        if (priceRange) {
+            priceRange.addEventListener('input', (e) => {
+                currentMaxPrice = parseInt(e.target.value);
+                const priceValue = document.getElementById('priceValue');
+                if (priceValue) priceValue.innerText = currentMaxPrice;
+                displayProducts();
+            });
+        }
+
+        const sortSelect = document.getElementById('sortSelect');
+        if (sortSelect) {
+            sortSelect.addEventListener('change', (e) => {
+                currentSort = e.target.value;
+                displayProducts();
+            });
+        }
+
+        const brandChips = document.querySelectorAll('#brandChips .chip');
+        brandChips.forEach(chip => {
+            chip.addEventListener('click', () => {
+                brandChips.forEach(c => c.classList.remove('active'));
+                chip.classList.add('active');
+                currentBrand = chip.dataset.brand;
+                displayProducts();
+            });
+        });
+
+        const storageChips = document.querySelectorAll('#storageChips .chip');
+        storageChips.forEach(chip => {
+            chip.addEventListener('click', () => {
+                storageChips.forEach(c => c.classList.remove('active'));
+                chip.classList.add('active');
+                currentStorage = chip.dataset.storage;
+                displayProducts();
+            });
+        });
+    }
+
+    function resetFilters() {
+        currentBrand = 'all';
+        currentStorage = 'all';
+        currentMaxPrice = 1500;
+        currentSearch = '';
+        currentSort = 'default';
+        
+        const searchInput = document.getElementById('searchInput');
+        if (searchInput) searchInput.value = '';
+        
+        const priceRange = document.getElementById('priceRange');
+        if (priceRange) priceRange.value = 1500;
+        
+        const priceValue = document.getElementById('priceValue');
+        if (priceValue) priceValue.innerText = '1500';
+        
+        const sortSelect = document.getElementById('sortSelect');
+        if (sortSelect) sortSelect.value = 'default';
+        
+        const brandChips = document.querySelectorAll('#brandChips .chip');
+        brandChips.forEach(c => c.classList.remove('active'));
+        const allBrandChip = document.querySelector('#brandChips .chip[data-brand="all"]');
+        if (allBrandChip) allBrandChip.classList.add('active');
+        
+        const storageChips = document.querySelectorAll('#storageChips .chip');
+        storageChips.forEach(c => c.classList.remove('active'));
+        const allStorageChip = document.querySelector('#storageChips .chip[data-storage="all"]');
+        if (allStorageChip) allStorageChip.classList.add('active');
+        
+        displayProducts();
+    }
+
+    function toggleMobileMenu() {
+        const menu = document.getElementById('mobileNavLinks');
+        if (menu) menu.classList.toggle('show');
+    }
+
+    // Make functions global
+    window.resetFilters = resetFilters;
+    window.toggleMobileMenu = toggleMobileMenu;
+
+    // ============ INITIALIZE ============
+    document.addEventListener('DOMContentLoaded', () => {
+        console.log("Products page loaded");
+        updateCartCount();
+        setupEventListeners();
+        displayProducts();
+    });
+</script>
+</body>
+</html>

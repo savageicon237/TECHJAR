@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart - TECHJAR COMPUTERS</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo h2 {
+            color: #6366f1;
+            font-size: 1.5rem;
+        }
+        .logo span {
+            color: #333;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            margin-left: 20px;
+            font-weight: 500;
+        }
+        .nav-links a.active {
+            color: #6366f1;
+        }
+        .mobile-menu {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        .mobile-nav-links {
+            display: none;
+            flex-direction: column;
+            background: white;
+            padding: 15px;
+            gap: 10px;
+        }
+        .mobile-nav-links.show {
+            display: flex;
+        }
+
+        /* Cart Section */
+        .cart-section {
+            max-width: 1200px;
+            margin: 100px auto 50px;
+            padding: 0 20px;
+        }
+        .cart-section h2 {
+            font-size: 28px;
+            margin-bottom: 30px;
+            color: #333;
+        }
+        .cart-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+
+        /* Cart Items */
+        .cart-items {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .cart-item {
+            display: grid;
+            grid-template-columns: 80px 1fr auto;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+            align-items: center;
+        }
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+        .cart-item-image {
+            width: 80px;
+            height: 80px;
+            background: #f0f0f0;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .cart-item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .cart-item-details h3 {
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+        .cart-item-price {
+            color: #6366f1;
+            font-weight: 600;
+            font-size: 16px;
+        }
+        .cart-item-quantity {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 8px;
+        }
+        .quantity-btn {
+            width: 28px;
+            height: 28px;
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .quantity-btn:hover {
+            background: #f0f0f0;
+        }
+        .remove-item {
+            color: #ef4444;
+            cursor: pointer;
+            font-size: 12px;
+            margin-top: 5px;
+            display: inline-block;
+        }
+        .cart-item-total {
+            font-weight: 700;
+            font-size: 18px;
+            color: #333;
+            text-align: right;
+        }
+
+        /* Empty Cart */
+        .empty-cart {
+            text-align: center;
+            padding: 50px;
+        }
+        .empty-cart i {
+            font-size: 64px;
+            color: #ccc;
+            margin-bottom: 20px;
+        }
+        .empty-cart p {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 20px;
+        }
+        .btn-primary {
+            background: #6366f1;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 25px;
+            text-decoration: none;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* Cart Summary */
+        .cart-summary {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+        .cart-summary h3 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eee;
+        }
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+        }
+        .summary-row.total {
+            border-top: 2px solid #eee;
+            margin-top: 10px;
+            padding-top: 15px;
+            font-weight: 700;
+            font-size: 18px;
+            color: #6366f1;
+        }
+        .checkout-btn {
+            width: 100%;
+            margin-top: 20px;
+            padding: 14px;
+            background: #6366f1;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .checkout-btn:hover {
+            background: #4f46e5;
+        }
+        .payment-info {
+            text-align: center;
+            font-size: 11px;
+            color: #999;
+            margin-top: 15px;
+        }
+
+        /* Footer */
+        footer {
+            background: #1f2937;
+            color: white;
+            padding: 40px 20px 20px;
+            margin-top: 50px;
+        }
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+        }
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            margin-top: 30px;
+            border-top: 1px solid #374151;
+        }
+
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #25D366;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            z-index: 999;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .mobile-menu {
+                display: block;
+            }
+            .cart-container {
+                grid-template-columns: 1fr;
+            }
+            .cart-item {
+                grid-template-columns: 60px 1fr;
+                gap: 10px;
+            }
+            .cart-item-total {
+                grid-column: 2;
+                text-align: left;
+                margin-top: 5px;
+            }
+            .cart-section {
+                margin-top: 80px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">
+            <h2>TECHJAR <span>COMPUTERS</span></h2>
+            <p style="font-size: 10px; color: #f59e0b;">of Akure</p>
+        </div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="products.html">Products</a>
+            <a href="cart.html" class="active">Cart (<span id="cart-count">0</span>)</a>
+            <a href="track-order.html">Track Order</a>
+            <a href="contact.html">Contact</a>
+            <a href="feedback.html">Feedback</a>
+        </div>
+        <div class="mobile-menu" onclick="toggleMobileMenu()">
+            <i class="fas fa-bars"></i>
+        </div>
+    </div>
+    <div class="mobile-nav-links" id="mobileNavLinks">
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="cart.html">Cart</a>
+        <a href="track-order.html">Track Order</a>
+        <a href="contact.html">Contact</a>
+        <a href="feedback.html">Feedback</a>
+    </div>
+</nav>
+
+<section class="cart-section">
+    <h2>Shopping Cart</h2>
+    <div class="cart-container">
+        <div class="cart-items" id="cart-items">
+            <!-- Cart items will load here -->
+        </div>
+        <div class="cart-summary">
+            <h3>Order Summary</h3>
+            <div class="summary-row">
+                <span>Subtotal:</span>
+                <span id="subtotal">$0</span>
+            </div>
+            <div class="summary-row">
+                <span>Delivery Fee:</span>
+                <span id="delivery-fee">Calculated at checkout</span>
+            </div>
+            <div class="summary-row total">
+                <span>Total:</span>
+                <span id="total">$0</span>
+            </div>
+            <button class="checkout-btn" onclick="goToCheckout()">Proceed to Checkout</button>
+            <p class="payment-info"><i class="fas fa-lock"></i> We accept MTN Money, Orange Money, PayPal & Stripe</p>
+        </div>
+    </div>
+</section>
+
+<a href="https://wa.me/23765379929" class="whatsapp-btn" target="_blank">
+    <i class="fab fa-whatsapp"></i> Chat with us
+</a>
+
+<footer>
+    <div class="footer-content">
+        <div>
+            <h3>TECHJAR COMPUTERS</h3>
+            <p>of Akure</p>
+            <p>Premium phones delivered worldwide.</p>
+        </div>
+        <div>
+            <h4>Payment Methods</h4>
+            <p><i class="fas fa-mobile-alt"></i> MTN Mobile Money</p>
+            <p><i class="fas fa-mobile-alt"></i> Orange Money</p>
+            <p><i class="fab fa-paypal"></i> PayPal / Stripe</p>
+        </div>
+        <div>
+            <h4>Contact</h4>
+            <p><i class="fab fa-whatsapp"></i> +237 600 000 000</p>
+            <p><i class="fas fa-envelope"></i> techjarcomputers@gmail.com</p>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2025 TECHJAR COMPUTERS of Akure. All rights reserved.</p>
+    </div>
+</footer>
+
+<script>
+    // ============ CART FUNCTIONS (SAME AS PRODUCTS PAGE) ============
+    
+    function getCart() {
+        const cart = localStorage.getItem('techjar_cart');
+        return cart ? JSON.parse(cart) : [];
+    }
+
+    function saveCart(cart) {
+        localStorage.setItem('techjar_cart', JSON.stringify(cart));
+        updateCartCount();
+        displayCartItems();
+        window.dispatchEvent(new Event('cartUpdated'));
+    }
+
+    function updateCartCount() {
+        const cart = getCart();
+        const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+        const countElements = document.querySelectorAll('#cart-count');
+        countElements.forEach(el => {
+            if (el) el.innerText = count;
+        });
+        console.log("Cart count updated:", count);
+    }
+
+    function removeFromCart(productId) {
+        let cart = getCart();
+        cart = cart.filter(item => item.id !== productId);
+        saveCart(cart);
+        console.log("Removed item", productId);
+    }
+
+    function updateQuantity(productId, change) {
+        let cart = getCart();
+        const item = cart.find(item => item.id === productId);
+        
+        if (item) {
+            item.quantity += change;
+            if (item.quantity <= 0) {
+                removeFromCart(productId);
+            } else {
+                saveCart(cart);
+            }
+        }
+        console.log("Updated quantity for", productId);
+    }
+
+    function getCartTotal() {
+        const cart = getCart();
+        return cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+    }
+
+    function displayCartItems() {
+        const cartContainer = document.getElementById('cart-items');
+        if (!cartContainer) return;
+        
+        const cart = getCart();
+        const subtotal = getCartTotal();
+        
+        // Update summary
+        const subtotalElement = document.getElementById('subtotal');
+        const totalElement = document.getElementById('total');
+        if (subtotalElement) subtotalElement.innerText = `$${subtotal.toFixed(2)}`;
+        if (totalElement) totalElement.innerText = `$${subtotal.toFixed(2)}`;
+        
+        console.log("Displaying cart items, subtotal:", subtotal);
+        
+        // Show empty cart message
+        if (cart.length === 0) {
+            cartContainer.innerHTML = `
+                <div class="empty-cart">
+                    <i class="fas fa-shopping-cart"></i>
+                    <p>Your cart is empty</p>
+                    <a href="products.html" class="btn-primary">Continue Shopping</a>
+                </div>
+            `;
+            return;
+        }
+        
+        // Display cart items
+        cartContainer.innerHTML = cart.map(item => `
+            <div class="cart-item" data-id="${item.id}">
+                <div class="cart-item-image">
+                    <img src="${item.image}" alt="${item.name}" onerror="this.src='https://placehold.co/80x80/6366f1/white?text=${item.name.charAt(0)}'">
+                </div>
+                <div class="cart-item-details">
+                    <h3>${item.name}</h3>
+                    <div class="cart-item-price">$${item.price}</div>
+                    <div class="cart-item-quantity">
+                        <button class="quantity-btn" onclick="updateQuantity(${item.id}, -1)">-</button>
+                        <span>${item.quantity}</span>
+                        <button class="quantity-btn" onclick="updateQuantity(${item.id}, 1)">+</button>
+                        <span class="remove-item" onclick="removeFromCart(${item.id})">Remove</span>
+                    </div>
+                </div>
+                <div class="cart-item-total">
+                    $${(item.price * item.quantity).toFixed(2)}
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function goToCheckout() {
+        const cart = getCart();
+        if (cart.length === 0) {
+            alert('Your cart is empty. Add some products first!');
+            return;
+        }
+        window.location.href = 'checkout.html';
+    }
+
+    function toggleMobileMenu() {
+        const menu = document.getElementById('mobileNavLinks');
+        if (menu) menu.classList.toggle('show');
+    }
+
+    // Make functions global
+    window.removeFromCart = removeFromCart;
+    window.updateQuantity = updateQuantity;
+    window.goToCheckout = goToCheckout;
+    window.toggleMobileMenu = toggleMobileMenu;
+
+    // ============ INITIALIZE ============
+    document.addEventListener('DOMContentLoaded', () => {
+        console.log("Cart page loaded");
+        updateCartCount();
+        displayCartItems();
+        
+        // Listen for cart updates from other tabs/windows
+        window.addEventListener('storage', (e) => {
+            if (e.key === 'techjar_cart') {
+                console.log("Cart updated in another tab");
+                updateCartCount();
+                displayCartItems();
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
